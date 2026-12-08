@@ -18,7 +18,11 @@ export default defineConfig({
       // Prompt 01 scaffold coverage surface is limited to the canonical
       // entry points (and the bin stub for packages that declare one); each
       // downstream prompt expands this include list once it lands real code.
-      include: ['src/index.ts'],
+      // Anchored to this package's own directory: vitest checks "is the file
+      // inside the root" with a bare string prefix, so packages/client-core
+      // (reached through the alias above) would otherwise count as part of
+      // packages/cli and drag its uncovered lines into this package's totals.
+      include: [new URL('./src/index.ts', import.meta.url).pathname],
       exclude: [
         'src/**/*.test.{ts,tsx}',
         'src/**/*.d.ts',
