@@ -5,9 +5,19 @@
 <!-- /three.ws:badges -->
 
 
-**A hybrid generative–logical SDK for building fluid, non-rectangular, AI-rendered user interfaces on the web.**
+Sketchapedia is an experimental TypeScript monorepo for a *Model-as-a-Renderer* (MaaR) SDK: a generative image and video model paints a web UI as pixels on a `<canvas>`, while an invisible DOM overlay of real `<input>` and `<button>` elements keeps input, state, accessibility and text fidelity. It targets developers building fluid, non-rectangular, AI-rendered interfaces.
 
-Sketchapedia is *Model-as-a-Renderer* (MaaR) — replacing the DOM/CSS/JS rendering pipeline with a generative image/video model that paints the UI as pixels, while a thin invisible DOM overlay preserves input, state, accessibility, and text fidelity.
+## Status
+
+Early stage. The monorepo is scaffolded and the build, lint, typecheck and test pipeline runs, but most packages are still scaffold stubs that export only a package-name constant (each package README says so). What exists today:
+
+- `packages/model-vision`: a Python FastAPI service (Florence-2 and Grounding DINO) that corrects an LLM-drafted hitmap against a rendered keyframe, with a TypeScript client.
+- `packages/security`: an HS256 JWT verifier with tests (keys under 256 bits are refused), plus policy files.
+- `packages/client-react`: the host-agnostic layer behind the future React bindings (JSON-pointer path utilities, an in-memory stub core, a Suspense bridge) with tests. The React hooks themselves have not landed.
+- `packages/model-image-server`: specification and two test modules only. Its source package has not landed.
+- `src/`, `sketchapedia/`, `demo/`: the earlier JavaScript flipbook and canvid sketch (scroll-driven image-sequence playback on canvas), kept as the ancestor of the SDK and used by the [live demo](https://nirholas.github.io/sketchapedia/).
+
+Nothing is published to npm yet. Every package is at version `0.0.0`.
 
 ## The vision in one sentence
 
@@ -18,7 +28,7 @@ Stop shipping *instructions for how to draw a UI* (HTML, CSS, layout trees). Shi
 Two cooperating layers:
 
 1. **Generative pixel layer.** An LLM emits a layout + hitmap; an image model (FLUX + ControlNet) renders keyframes; a video model (LTX-Video) renders short transitions. Drawn to `<canvas>`. Content-addressed, CDN-cached.
-2. **Invisible logical layer.** Real `<input>`, `<button>`, ARIA-labeled elements positioned from the hitmap. Hit-testing, form input, IME, password managers, screen readers, keyboard nav — all handled by the platform instead of simulated.
+2. **Invisible logical layer.** Real `<input>`, `<button>`, ARIA-labeled elements positioned from the hitmap. Hit-testing, form input, IME, password managers, screen readers, keyboard nav: all handled by the platform instead of simulated.
 
 GPU cost only burns on novel state transitions; steady state is CDN-served.
 
@@ -34,10 +44,10 @@ sketchapedia/
 │   ├── examples-ice-water/     # prompt 30
 │   ├── examples-times-square/  # prompt 31
 │   └── examples-dashboard/     # prompt 32
-├── packages/                   # 17 SDK, server, model, infra packages
-│   ├── protocol/               # prompt 02 — shared types
-│   ├── cache-keys/             # prompt 03 — content-addressed keys
-│   ├── client-core/            # prompts 04–09, 11–13
+├── packages/                   # 18 SDK, server, model, infra packages
+│   ├── protocol/               # prompt 02: shared types
+│   ├── cache-keys/             # prompt 03: content-addressed keys
+│   ├── client-core/            # prompts 04-09, 11-13
 │   ├── client-react/           # prompt 10
 │   ├── server-gateway/         # prompt 14
 │   ├── server-orchestrator/    # prompt 15
@@ -78,11 +88,45 @@ pnpm lint
 pnpm typecheck
 ```
 
-Requirements: Node 20 LTS (see `.nvmrc`), pnpm 10 (pinned via `packageManager`), Bun ≥ 1.1 for the server packages. Git hooks install on `pnpm install` via lefthook.
+Requirements: Node `^22.20.0` or `>=24.5.0` (`.nvmrc` pins 24), pnpm 10 (pinned via `packageManager`), Bun ≥ 1.1 for the server packages. Git hooks install on `pnpm install` via lefthook.
 
 ## Legacy pre-monorepo sketch
 
-The pre-monorepo prototype lives in the repo root (`src/`, `demo/`, `index.html`, `legacy.html`, `sketchapedia/`). It's the original JS sketch of the logical-overlay idea and the flipbook/canvid/stack frame-streaming ancestors. It is **informative but not canonical** — the production SDK is built under `packages/` and `apps/` per the prompts in [`prompts/`](./prompts/).
+The pre-monorepo prototype lives in the repo root (`src/`, `demo/`, `index.html`, `legacy.html`, `sketchapedia/`). It's the original JS sketch of the logical-overlay idea and the flipbook/canvid/stack frame-streaming ancestors. It is **informative but not canonical**. The production SDK is built under `packages/` and `apps/` per the prompts in [`prompts/`](./prompts/).
+
+## FAQ
+
+### What is Model-as-a-Renderer (MaaR)?
+
+An approach where a generative model, not the browser's DOM and CSS pipeline, produces the pixels of a user interface. Sketchapedia pairs it with an invisible layer of real HTML elements so clicking, typing, screen readers and keyboard navigation still work through the platform.
+
+### Which models does it use?
+
+The build plan names an LLM for layout and hitmap generation, FLUX with ControlNet for keyframes, LTX-Video for transitions, and Florence-2 with Grounding DINO to correct hitmaps against the rendered pixels. Of these, only the Florence-2 and Grounding DINO service exists in code today. See [`prompts/00-vision.md`](./prompts/00-vision.md).
+
+### How do accessibility and text input work if the UI is an image?
+
+The pixel layer is drawn to a canvas, and a transparent DOM overlay places real `<input>`, `<button>` and ARIA-labeled elements over the hitmap regions. The browser handles IME, password managers, hit-testing and screen readers for those elements.
+
+### How is GPU cost kept down?
+
+By design, frames are content-addressed and served from a CDN cache, so GPU models run only on novel state transitions. The cache packages (`cache-keys`, `cache-server`, `edge-worker`) are scaffolds so far.
+
+### Can I install it from npm?
+
+Not yet. No package is published and all workspace packages are at `0.0.0`. Clone the repository and run `pnpm install && pnpm build`.
+
+### Which Node and package manager versions do I need?
+
+Node `^22.20.0` or `>=24.5.0`, pnpm 10 and Bun 1.1 or later for the server packages (from the `engines` field in `package.json`).
+
+### What is the legacy sketch in the repo root?
+
+The original JavaScript prototype (`src/`, `demo/`, `sketchapedia/`, `index.html`, `legacy.html`). It plays image sequences on canvas as the page scrolls and is not the canonical SDK.
+
+### Can I use the code in my own project?
+
+Not without permission. The root `LICENSE` is "All rights reserved". Note that the individual `package.json` files under `packages/` and `apps/` declare `Apache-2.0`, which contradicts it, so ask the owner before relying on either.
 
 ## Contributing
 

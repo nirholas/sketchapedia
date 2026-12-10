@@ -1,6 +1,6 @@
 # Getting started with sketchapedia
 
-Sketchapedia — Model-as-a-Renderer SDK: generative pixel layer with an invisible semantic DOM overlay.
+Sketchapedia is an experimental TypeScript SDK for Model-as-a-Renderer web interfaces: a generative image and video model paints the UI as pixels while an invisible DOM overlay keeps input and accessibility real.
 
 ## Install
 

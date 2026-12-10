@@ -1,6 +1,6 @@
 # sketchapedia examples
 
-Sketchapedia — Model-as-a-Renderer SDK: generative pixel layer with an invisible semantic DOM overlay.
+Sketchapedia is an experimental TypeScript SDK for Model-as-a-Renderer web interfaces: a generative image and video model paints the UI as pixels while an invisible DOM overlay keeps input and accessibility real.
 
 ## Example 1
 
@@ -12,10 +12,10 @@ sketchapedia/
 │   ├── examples-ice-water/     # prompt 30
 │   ├── examples-times-square/  # prompt 31
 │   └── examples-dashboard/     # prompt 32
-├── packages/                   # 17 SDK, server, model, infra packages
-│   ├── protocol/               # prompt 02 — shared types
-│   ├── cache-keys/             # prompt 03 — content-addressed keys
-│   ├── client-core/            # prompts 04–09, 11–13
+├── packages/                   # 18 SDK, server, model and infra packages
+│   ├── protocol/               # prompt 02: shared types
+│   ├── cache-keys/             # prompt 03: content-addressed keys
+│   ├── client-core/            # prompts 04-09, 11-13
 │   ├── client-react/           # prompt 10
 │   ├── server-gateway/         # prompt 14
 │   ├── server-orchestrator/    # prompt 15

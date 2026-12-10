@@ -2,10 +2,22 @@
   "name": "sketchapedia-monorepo",
   "version": "0.0.0",
   "private": true,
-  "description": "Sketchapedia — Model-as-a-Renderer SDK: generative pixel layer with an invisible semantic DOM overlay.",
+  "description": "Sketchapedia monorepo: an experimental Model-as-a-Renderer SDK where a generative model paints the UI and an invisible DOM overlay keeps input and accessibility real.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "author": "nirholas",
+  "keywords": [
+    "generative-ui",
+    "model-as-a-renderer",
+    "ai-rendered-ui",
+    "canvas",
+    "accessibility",
+    "image-generation",
+    "video-generation",
+    "typescript",
+    "sdk",
+    "monorepo"
+  ],
   "homepage": "https://github.com/nirholas/sketchapedia",
   "repository": {
     "type": "git",

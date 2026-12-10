@@ -1,68 +1,48 @@
 # AGENTS.md
 
-Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and others) working in this repository. Everything here is derived from the files actually in the tree, so trust it over guesses, and update it when the facts change.
+Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and others) working in this repository. Everything here is derived from the files in the tree, so trust it over guesses and update it when the facts change.
 
 ## What this repository is
 
-See `README.md` for the project description.
+Sketchapedia is an experimental Model-as-a-Renderer SDK: a generative image and video model paints a web UI on a canvas while an invisible DOM overlay of real elements keeps input and accessibility working. It is a pnpm and Turborepo monorepo under strict TypeScript, plus Python services for model inference.
 
-- Homepage: https://nirholas.github.io/sketchapedia/
-- Source: https://github.com/nirholas/sketchapedia
-- Primary language: TypeScript
-- License: Other (see the LICENSE file)
+Be accurate about maturity. Most packages are still scaffold stubs that export a package-name constant, and their READMEs say so. Implemented today: `packages/model-vision` (FastAPI service and TypeScript client), `packages/security` (`jwt.ts` and policies), the host-agnostic layer in `packages/client-react/src/impl.ts`, and the legacy flipbook sketch in `src/`. `packages/model-image-server` has only a spec and two tests. Do not describe a stub as a working feature.
 
-## Repository layout
+- Live pages: https://nirholas.github.io/sketchapedia/ (root `index.html`, the legacy flipbook demo) and `/docs/` (`docs/index.html`), published from `main` at `/`.
+- License: all rights reserved (see `LICENSE`). Package manifests under `packages/` and `apps/` say `Apache-2.0`, which contradicts it; that is an open owner decision, do not "fix" either side.
 
-- `apps/`
-- `benchmarks/`
-- `demo/`
-- `docs/`
-- `img/`
-- `infra/`
-- `packages/`
-- `prompts/`
-- `scripts/`
-- `sketchapedia/`
-- `src/`
-- `tests-e2e/`
-- `types/`
-- `README.md`
-- `LICENSE`
-- `CONTRIBUTING.md`
-- `package.json`
+## Layout
 
-## Setup
-
-```bash
-pnpm install
-```
+- `packages/`: 18 packages (`protocol`, `cache-keys`, `client-core`, `client-react`, `server-gateway`, `server-orchestrator`, `model-llm`, `model-image`, `model-image-server`, `model-video`, `model-vision`, `cache-server`, `edge-worker`, `gpu-dispatcher`, `devtools`, `observability`, `security`, `cli`).
+- `apps/`: `docs` and four example apps (`examples-eiffel`, `examples-ice-water`, `examples-times-square`, `examples-dashboard`).
+- `prompts/`: the canonical build-plan specs (00 to 34). Each package README names its prompt.
+- `tests-e2e/`: Playwright end-to-end suite. `infra/`: Pulumi notes. `benchmarks/`: perf harness notes.
+- `src/`, `sketchapedia/`, `demo/`, `index.html`, `legacy.html`, `img/`: the pre-monorepo flipbook and canvid prototype. Informative, not canonical.
+- `docs/`: static docs page. `llms.txt` and `llms-full.txt`: LLM-facing summaries; keep them in step with `README.md`.
 
 ## Commands
 
 | Task | Command |
 |---|---|
-| dev | `pnpm run dev` |
-| build | `pnpm run build` |
+| install | `pnpm install` (Node `^22.20.0` or `>=24.5.0`, see `.nvmrc`; Bun 1.1+ for server packages) |
+| build | `pnpm build` |
 | test | `pnpm test` |
-| lint | `pnpm run lint` |
-| typecheck | `pnpm run typecheck` |
-| format | `pnpm run format` |
+| lint | `pnpm lint` (Biome) |
+| typecheck | `pnpm typecheck` |
+| format | `pnpm format` |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+Run lint, typecheck, build and test before you finish a change. Version bumps use Changesets.
 
-## Conventions
+## Rules
 
-- Indentation and line endings follow `.editorconfig`.
-- `.env` files are gitignored; never commit credentials, and read configuration from environment variables.
-- Commit messages follow Conventional Commits (`type(scope): summary`), matching the existing history.
-- Read `CONTRIBUTING.md` before opening a pull request.
-- Read the surrounding code before adding to it, and match its naming, file organisation and error-handling style.
-- Keep `README.md` accurate: if a change alters behaviour, commands or configuration, update the docs in the same commit.
-- Do not leave TODO comments, stub functions, placeholder data or commented-out code behind. Finish what you start or leave it out.
-- Small, focused commits with a subject line that describes the change, not the act of committing.
+- Follow `CONTRIBUTING.md` and `.editorconfig`. TypeScript is strict (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`).
+- Keep `README.md`, `llms-full.txt` and package READMEs honest about what is implemented.
+- Credentials come from environment variables. `.env` files are gitignored; never commit secrets.
+- Do not add or edit anything under `.github/workflows/`.
+- No TODO comments, stubs presented as features, sample data or commented-out code.
+- Commit messages follow `type(scope): summary` and describe the change.
 
 ## Where to raise things
 
 - Bugs and feature requests: https://github.com/nirholas/sketchapedia/issues
-- Questions and ideas: https://github.com/nirholas/sketchapedia/discussions
-- Security issues: report privately at https://github.com/nirholas/sketchapedia/security/advisories/new, never in a public issue.
+- Security issues: see `SECURITY.md`; report privately, never in a public issue.
