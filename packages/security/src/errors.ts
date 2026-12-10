@@ -11,6 +11,7 @@
 export type SecurityErrorReason =
   | 'jwt.malformed'
   | 'jwt.algorithm_not_allowed'
+  | 'jwt.weak_key'
   | 'jwt.bad_signature'
   | 'jwt.expired'
   | 'jwt.not_yet_valid';

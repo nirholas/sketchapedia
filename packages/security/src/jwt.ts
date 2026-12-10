@@ -6,7 +6,8 @@ import { SecurityError } from './errors.js';
  * - Only `alg: "HS256"` is accepted. `"none"` and asymmetric algorithms are
  *   rejected outright — every historical JWT vulnerability has hinged on
  *   tricking a verifier into accepting an unexpected algorithm.
- * - Caller-supplied key ring (keyed by `kid`) supports rotation.
+ * - Caller-supplied key ring (keyed by `kid`) supports rotation. A key shorter
+ *   than 32 bytes (256 bits, RFC 7518 section 3.2) is refused.
  * - Enforces `exp`, `nbf`, and optionally `iss`/`aud` with a small clock-skew
  *   tolerance.
  * - Does NOT issue tokens — issuance is handled by the auth service with a
@@ -15,6 +16,8 @@ import { SecurityError } from './errors.js';
 
 const ALLOWED_ALG = 'HS256';
 const DEFAULT_SKEW_SECONDS = 60;
+/** RFC 7518 section 3.2: an HS256 key must be at least as long as the SHA-256 output. */
+const MIN_HMAC_KEY_BYTES = 32;
 
 export interface JwtKey {
   readonly kid: string;
@@ -79,6 +82,13 @@ export async function verifyJwt(token: string, options: VerifyJwtOptions): Promi
     throw new SecurityError({
       reason: 'jwt.bad_signature',
       message: 'unknown kid',
+      detail: { kid },
+    });
+  }
+  if (key.key.length < MIN_HMAC_KEY_BYTES) {
+    throw new SecurityError({
+      reason: 'jwt.weak_key',
+      message: `HS256 key for kid is shorter than ${MIN_HMAC_KEY_BYTES} bytes`,
       detail: { kid },
     });
   }
