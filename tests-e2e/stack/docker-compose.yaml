@@ -114,7 +114,7 @@ services:
 
   # OpenTelemetry collector — captures traces/logs for failed-test uploads.
   collector:
-    image: otel/opentelemetry-collector-contrib:0.117.0
+    image: otel/opentelemetry-collector-contrib:0.166.0
     command: ['--config=/etc/otel/config.yaml']
     volumes:
       - ./otel-collector.yaml:/etc/otel/config.yaml:ro
