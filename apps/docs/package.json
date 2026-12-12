@@ -24,8 +24,8 @@
     "clean": "rimraf dist .turbo .typecheck coverage *.tsbuildinfo"
   },
   "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "typescript": "catalog:",
@@ -36,8 +36,8 @@
     "@types/node": "catalog:",
     "vite": "^6.4.5",
     "@vitejs/plugin-react": "^4.3.4",
-    "@types/react": "^19.0.2",
-    "@types/react-dom": "^19.0.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "jsdom": "^26.0.0"
   }
 }
