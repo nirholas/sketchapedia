@@ -580,8 +580,8 @@ importers:
         specifier: 'catalog:'
         version: 1.9.4
       '@cloudflare/workers-types':
-        specifier: ^4.20250101.0
-        version: 4.20260423.1
+        specifier: ^5.20261209.1
+        version: 5.20261209.1
       '@types/node':
         specifier: 'catalog:'
         version: 22.19.17
@@ -1227,11 +1227,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@cloudflare/workers-types@4.20260423.1':
-    resolution: {integrity: sha512-SHIc0NeJMtn0sW043eWtMxYFbJ9VPSLkcx+FEqCk0uZLD3HrWT+5xWhm6EYiOYDg0vnrlXNHcu2ly/01zDh3bw==}
-
   '@cloudflare/workers-types@5.20261207.1':
     resolution: {integrity: sha512-VTDKl/dJDuNCBNEu95D1CPEV+y69Ak3lFw2xdgVyv29zHjGPYJrPbVN0fKqtPx6rUUjOhWVcOOZhN9ieixLq3Q==}
+
+  '@cloudflare/workers-types@5.20261209.1':
+    resolution: {integrity: sha512-lyB8jCoYY+hnnM3XbPmey85OtcSvzPdsakwi5ry5BYhoFUKAijYEncYPtzLYaRj1wYFrMzzozr6DzcGDsN0KAA==}
 
   '@cloudflare/workers-utils@0.63.0':
     resolution: {integrity: sha512-sPT0MuY5H/8Vl+YUbmxYml3MYD2aIDTe5joN9koXbyiB/CQ956JtSgEPwbE8yTkci9DWBv3uB5CDPopNLZIQsw==}
@@ -3972,9 +3972,9 @@ snapshots:
   '@cloudflare/workerd-windows-64@1.20261207.1':
     optional: true
 
-  '@cloudflare/workers-types@4.20260423.1': {}
-
   '@cloudflare/workers-types@5.20261207.1': {}
+
+  '@cloudflare/workers-types@5.20261209.1': {}
 
   '@cloudflare/workers-utils@0.63.0(vitest@4.1.12)':
     dependencies:
