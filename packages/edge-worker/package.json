@@ -36,6 +36,6 @@
     "@types/node": "catalog:",
     "tsup": "catalog:",
     "@cloudflare/workers-types": "^4.20250101.0",
-    "wrangler": "^3.99.0"
+    "wrangler": "^4.172.1"
   }
 }
