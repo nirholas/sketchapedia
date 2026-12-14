@@ -52,6 +52,6 @@
     "tsup": "catalog:",
     "@types/react": "^19.3.3",
     "react": "^19.3.1",
-    "jsdom": "^26.0.0"
+    "jsdom": "^31.2.0"
   }
 }
