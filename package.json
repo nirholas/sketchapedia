@@ -54,7 +54,7 @@
     "rimraf": "^6.1.4",
     "tsup": "^9.0.0",
     "turbo": "^2.11.14",
-    "typescript": "^5.7.3",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "@vitest/coverage-v8": "^4.1.11"
   },
