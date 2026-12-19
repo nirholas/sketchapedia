@@ -7,7 +7,7 @@ catalog:
   typescript: ^5.7.3
   tsup: ^9.0.0
   vitest: ^5.1.2
-  "@vitest/coverage-v8": ^4.1.11
+  "@vitest/coverage-v8": ^5.1.2
   "@biomejs/biome": ^1.9.4
   "@types/node": ^22.10.5
   rimraf: ^6.1.4
