@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
-    "@changesets/cli": "^2.27.11",
+    "@changesets/cli": "^3.2.0",
     "@types/node": "^22.10.5",
     "lefthook": "^1.10.1",
     "rimraf": "^6.1.4",
