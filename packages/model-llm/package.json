@@ -42,7 +42,7 @@
     "zod-to-json-schema": "^3.25.2"
   },
   "peerDependencies": {
-    "@google/genai": "^1.50.1",
+    "@google/genai": "^3.11.1",
     "openai": "^7.75.0"
   },
   "peerDependenciesMeta": {
@@ -61,7 +61,7 @@
     "rimraf": "catalog:",
     "@types/node": "catalog:",
     "tsup": "catalog:",
-    "@google/genai": "^1.50.1",
+    "@google/genai": "^3.11.1",
     "openai": "^7.75.0"
   }
 }
