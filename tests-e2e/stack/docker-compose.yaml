@@ -16,7 +16,7 @@ x-logging: &default-logging
 
 services:
   redis:
-    image: redis:8.0-alpine
+    image: redis:8.12-alpine
     command: ['redis-server', '--appendonly', 'yes']
     healthcheck:
       test: ['CMD', 'redis-cli', 'ping']
@@ -114,7 +114,7 @@ services:
 
   # OpenTelemetry collector — captures traces/logs for failed-test uploads.
   collector:
-    image: otel/opentelemetry-collector-contrib:0.166.0
+    image: otel/opentelemetry-collector-contrib:0.167.0
     command: ['--config=/etc/otel/config.yaml']
     volumes:
       - ./otel-collector.yaml:/etc/otel/config.yaml:ro
