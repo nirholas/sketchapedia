@@ -8,6 +8,6 @@ catalog:
   tsup: ^9.0.0
   vitest: ^5.1.2
   "@vitest/coverage-v8": ^4.1.11
-  "@biomejs/biome": ^1.9.4
+  "@biomejs/biome": ^2.6.11
   "@types/node": ^22.10.5
   rimraf: ^6.1.5
