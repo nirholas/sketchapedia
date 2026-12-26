@@ -38,7 +38,7 @@
     "rimraf": "catalog:",
     "@types/node": "catalog:",
     "vite": "^6.4.5",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.4.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "jsdom": "^31.3.0"
