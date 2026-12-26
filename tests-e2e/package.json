@@ -34,7 +34,7 @@
     "@biomejs/biome": "catalog:",
     "rimraf": "catalog:",
     "@types/node": "catalog:",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@axe-core/playwright": "^4.14.1",
     "jose": "^6.3.1",
     "undici": "^8.14.1",
